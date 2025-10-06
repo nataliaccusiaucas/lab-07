@@ -1,11 +1,10 @@
 package com.example.flyaway.booking.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
-
 import java.time.LocalDateTime;
 
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "id",
         "bookingDate",
@@ -17,28 +16,21 @@ import java.time.LocalDateTime;
 })
 public class BookingResponseDTO {
 
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long id;
-
+    private String id;
     private LocalDateTime bookingDate;
-
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long flightId;
-
+    private String flightId;
     private String flightNumber;
-
-    @JsonSerialize(using = ToStringSerializer.class)
-    private Long customerId;
-
+    private String customerId;
     private String customerFirstName;
     private String customerLastName;
 
-    // Getters y Setters
-    public Long getId() {
+    // ====== GETTERS & SETTERS ======
+
+    public String getId() {
         return id;
     }
     public void setId(Long id) {
-        this.id = id;
+        this.id = (id != null) ? id.toString() : null;
     }
 
     public LocalDateTime getBookingDate() {
@@ -48,11 +40,11 @@ public class BookingResponseDTO {
         this.bookingDate = bookingDate;
     }
 
-    public Long getFlightId() {
+    public String getFlightId() {
         return flightId;
     }
     public void setFlightId(Long flightId) {
-        this.flightId = flightId;
+        this.flightId = (flightId != null) ? flightId.toString() : null;
     }
 
     public String getFlightNumber() {
@@ -62,11 +54,11 @@ public class BookingResponseDTO {
         this.flightNumber = flightNumber;
     }
 
-    public Long getCustomerId() {
+    public String getCustomerId() {
         return customerId;
     }
     public void setCustomerId(Long customerId) {
-        this.customerId = customerId;
+        this.customerId = (customerId != null) ? customerId.toString() : null;
     }
 
     public String getCustomerFirstName() {

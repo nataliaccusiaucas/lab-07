@@ -1,6 +1,8 @@
 package com.example.flyaway.flight.domain;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 public class Flight {
@@ -10,13 +12,10 @@ public class Flight {
 
     private String airlineName;
     private String flightNumber;
-
-    private LocalDateTime estDepartureTime;
-    private LocalDateTime estArrivalTime;
-
+    private String estDepartureTime;
+    private String estArrivalTime;
     private int availableSeats;
 
-    // Getters y setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -26,12 +25,22 @@ public class Flight {
     public String getFlightNumber() { return flightNumber; }
     public void setFlightNumber(String flightNumber) { this.flightNumber = flightNumber; }
 
-    public LocalDateTime getEstDepartureTime() { return estDepartureTime; }
-    public void setEstDepartureTime(LocalDateTime estDepartureTime) { this.estDepartureTime = estDepartureTime; }
+    public String getEstDepartureTime() { return estDepartureTime; }
+    public void setEstDepartureTime(String estDepartureTime) { this.estDepartureTime = estDepartureTime; }
 
-    public LocalDateTime getEstArrivalTime() { return estArrivalTime; }
-    public void setEstArrivalTime(LocalDateTime estArrivalTime) { this.estArrivalTime = estArrivalTime; }
+    public String getEstArrivalTime() { return estArrivalTime; }
+    public void setEstArrivalTime(String estArrivalTime) { this.estArrivalTime = estArrivalTime; }
 
     public int getAvailableSeats() { return availableSeats; }
     public void setAvailableSeats(int availableSeats) { this.availableSeats = availableSeats; }
-}
+
+    
+    @JsonProperty("id")
+    public String getIdAsString() {
+    return String.valueOf(id);       }
+
+    }
+
+ 
+
+

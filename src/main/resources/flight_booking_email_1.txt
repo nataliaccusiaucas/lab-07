@@ -1,0 +1,6 @@
+Booking ID: 1
+Customer: John Doe (id=1)
+Flight: AA448 (id=1)
+Departure: 2025-10-08T07:00
+Arrival: 2025-10-08T14:00
+BookingDate: 2025-10-05T22:48:03.570455400

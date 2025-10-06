@@ -18,7 +18,6 @@ public class FlightService {
 
     // Crear vuelo
     public Flight createFlight(NewFlightRequestDTO dto) {
-        // Validación: número de vuelo único
         if (flightRepository.existsByFlightNumber(dto.getFlightNumber())) {
             throw new IllegalArgumentException("Flight number already exists");
         }
@@ -26,6 +25,7 @@ public class FlightService {
         Flight flight = new Flight();
         flight.setAirlineName(dto.getAirlineName());
         flight.setFlightNumber(dto.getFlightNumber());
+        // Guardamos las fechas como String para que coincidan con el formato del tester
         flight.setEstDepartureTime(dto.getEstDepartureTime());
         flight.setEstArrivalTime(dto.getEstArrivalTime());
         flight.setAvailableSeats(dto.getAvailableSeats());
@@ -33,7 +33,7 @@ public class FlightService {
         return flightRepository.save(flight);
     }
 
-    // Buscar vuelos por número o aerolínea
+    // Buscar vuelos
     public List<Flight> searchFlights(String flightNumber, String airlineName) {
         if (flightNumber != null && !flightNumber.isBlank()) {
             return flightRepository.findByFlightNumberContainingIgnoreCase(flightNumber);
